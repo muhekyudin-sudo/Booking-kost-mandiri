@@ -77,9 +77,14 @@ final class ReceptionistController
         $paymentScheme = $this->postString('payment_scheme');
         $startDate = $this->postString('start_date');
 
-        if ($unitId < 1 || $durationValue < 1 || mb_strlen($name) < 1 || mb_strlen($name) > 255
-            || !filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 255
-            || $phone === '' || mb_strlen($phone) > 20) {
+        [$name, $nameError] = check_person_name($name, 'Nama penyewa');
+        [$phone, $phoneError] = check_phone($phone);
+        if ($nameError || $phoneError) {
+            flash('error', $nameError ?? $phoneError);
+            redirect('/resepsionis/kasir');
+        }
+        if ($unitId < 1 || $durationValue < 1
+            || !filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 255) {
             flash('error', 'Data penyewa, kamar, atau durasi tidak valid.');
             redirect('/resepsionis/kasir');
         }

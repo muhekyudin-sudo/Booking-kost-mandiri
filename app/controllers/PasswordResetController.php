@@ -93,20 +93,8 @@ final class PasswordResetController
         $confirmation = $_POST['password_confirmation'] ?? null;
         $back = '/reset-password?token=' . $token;     // $token sudah dipastikan 64 karakter heksadesimal
 
-        if (!is_string($password) || !is_string($confirmation) || $password === '') {
-            flash('error', 'Password baru dan konfirmasinya wajib diisi.');
-            redirect($back);
-        }
-        if (mb_strlen($password) < self::PASSWORD_MIN) {
-            flash('error', 'Password baru minimal ' . self::PASSWORD_MIN . ' karakter.');
-            redirect($back);
-        }
-        if (strlen($password) > self::PASSWORD_MAX_BYTES) {
-            flash('error', 'Password baru maksimal ' . self::PASSWORD_MAX_BYTES . ' byte.');
-            redirect($back);
-        }
-        if (!hash_equals($password, $confirmation)) {
-            flash('error', 'Konfirmasi password tidak cocok.');
+        if ($passwordError = check_password($password, $confirmation, true, 'Password baru')) {
+            flash('error', $passwordError);
             redirect($back);
         }
 

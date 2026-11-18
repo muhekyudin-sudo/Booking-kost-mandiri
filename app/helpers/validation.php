@@ -51,3 +51,52 @@ function validate_unique(string $value, string $arg): bool
     $stmt->execute($ignoreId ? [$value, (int) $ignoreId] : [$value]);
     return $stmt->fetchColumn() === false;
 }
+
+
+/**
+ * Validasi bersama untuk nama, nomor telepon, dan password.
+ * Dipakai oleh pendaftaran, pengaturan profil, reset password, dan kasir resepsionis.
+ * Masing-masing mengembalikan [nilai_bersih, pesan_error|null].
+ */
+function check_person_name(mixed $raw, string $label = 'Nama'): array
+{
+    $name = is_string($raw) ? trim((string) preg_replace('/\s+/u', ' ', $raw)) : '';
+    if ($name === '')               return [$name, "$label wajib diisi."];
+    if (mb_strlen($name) < 2)       return [$name, "$label minimal 2 karakter."];
+    if (mb_strlen($name) > 100)     return [$name, "$label maksimal 100 karakter."];
+    if (!preg_match('/\p{L}/u', $name)) {
+        return [$name, "$label harus mengandung huruf, tidak boleh hanya angka atau simbol."];
+    }
+    // Huruf (termasuk aksen), spasi, titik, koma, apostrof, dan tanda hubung. Angka tidak diizinkan.
+    if (!preg_match("/^[\p{L}\p{M}][\p{L}\p{M} .,'’-]*$/u", $name)) {
+        return [$name, "$label hanya boleh berisi huruf, spasi, titik, koma, apostrof, dan tanda hubung."];
+    }
+    return [$name, null];
+}
+
+function check_phone(mixed $raw, bool $required = true): array
+{
+    $input = is_string($raw) ? trim($raw) : '';
+    // Spasi, tanda hubung, titik, dan kurung dibuang agar "0812-3456-7890" ikut valid.
+    $phone = (string) preg_replace('/[\s().-]/', '', $input);
+    if ($phone === '') {
+        return [$phone, $required ? 'Nomor telepon wajib diisi.' : null];
+    }
+    // Hanya angka (boleh diawali +). Format HP Indonesia: 08xx..., 628xx..., atau +628xx...
+    if (!preg_match('/^(?:\+62|62|0)8\d{8,12}$/', $phone)) {
+        return [$phone, 'Nomor telepon tidak valid. Hanya angka, contoh: 081234567890 atau +6281234567890.'];
+    }
+    return [$phone, null];
+}
+
+function check_password(mixed $password, mixed $confirmation = null, bool $checkConfirmation = true, string $label = 'Password'): ?string
+{
+    if (!is_string($password) || $password === '') return "$label wajib diisi.";
+    if (preg_match('/\s/u', $password))   return "$label tidak boleh mengandung spasi.";
+    if (mb_strlen($password) < 8)         return "$label minimal 8 karakter.";
+    if (strlen($password) > 72)           return "$label maksimal 72 byte.";
+    if ($checkConfirmation && (!is_string($confirmation) || !hash_equals($password, $confirmation))) {
+        return 'Konfirmasi password tidak cocok.';
+    }
+    return null;
+}

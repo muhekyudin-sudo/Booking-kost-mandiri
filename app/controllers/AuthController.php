@@ -39,32 +39,23 @@ final class AuthController
 
     public function register(array $p): void
     {
-        $errors = validate($_POST, [
-            'name' => 'required|max:255',
-            'email' => 'required|email',
-            'phone' => 'required|max:20',
-        ]);
         $password = $_POST['password'] ?? null;
         $confirmation = $_POST['password_confirmation'] ?? null;
+
+        [$name, $nameError] = check_person_name($_POST['name'] ?? null);
+        $errors = validate($_POST, ['email' => 'required|email|max:255']);
+        [$phone, $phoneError] = check_phone($_POST['phone'] ?? null);
+
+        if ($nameError)  $errors['name']  = $nameError;
+        if ($phoneError) $errors['phone'] = $phoneError;
         if ($errors) {
             $this->failRegister(implode(' ', $errors));
         }
-        if (strlen(trim((string) $_POST['phone'])) > 20) {
-            $this->failRegister('Nomor telepon maksimal 20 byte.');
-        }
-        if (!is_string($password) || mb_strlen($password) < 8) {
-            $this->failRegister('Password wajib diisi dan minimal 8 karakter.');
-        }
-        if (strlen($password) > 72) {
-            $this->failRegister('Password maksimal 72 byte.');
-        }
-        if (!is_string($confirmation) || !hash_equals($password, $confirmation)) {
-            $this->failRegister('Konfirmasi password tidak cocok.');
+        if ($passwordError = check_password($password, $confirmation)) {
+            $this->failRegister($passwordError);
         }
 
-        $name = trim((string) $_POST['name']);
         $email = mb_strtolower(trim((string) $_POST['email']));
-        $phone = trim((string) $_POST['phone']);
         $hash = password_hash($password, PASSWORD_BCRYPT);
         if ($hash === false) throw new RuntimeException('Password could not be hashed.');
 

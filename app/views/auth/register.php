@@ -33,7 +33,8 @@
       <div class="auth-input">
         <i data-feather="user"></i>
         <input id="name" type="text" name="name" value="<?= e($oldName) ?>"
-               placeholder="Nama sesuai identitas" autocomplete="name" maxlength="255" required
+               placeholder="Nama sesuai identitas" autocomplete="name" minlength="2" maxlength="100" required
+               pattern="(?=.*\p{L})[\p{L}\p{M}][\p{L}\p{M} .,'’\-]*" title="Hanya huruf, spasi, titik, koma, apostrof, dan tanda hubung. Tidak boleh hanya angka."
                <?= $focusPassword ? '' : 'autofocus' ?>>
       </div>
     </div>
@@ -52,7 +53,8 @@
       <div class="auth-input">
         <i data-feather="phone"></i>
         <input id="phone" type="tel" name="phone" value="<?= e($oldPhone) ?>"
-               placeholder="08xxxxxxxxxx" autocomplete="tel" inputmode="tel" maxlength="20" required>
+               placeholder="08xxxxxxxxxx" autocomplete="tel" inputmode="tel" maxlength="20" required
+               pattern="(?:\+62|62|0)8[0-9]{8,12}" title="Hanya angka, contoh: 081234567890 atau +6281234567890">
       </div>
     </div>
 
@@ -62,6 +64,7 @@
         <i data-feather="lock"></i>
         <input id="password" type="password" name="password" placeholder="Minimal 8 karakter"
                autocomplete="new-password" minlength="8" maxlength="72" required
+               pattern="\S{8,72}" title="Minimal 8 karakter dan tidak boleh mengandung spasi."
                <?= $focusPassword ? 'autofocus' : '' ?>>
         <button type="button" class="auth-toggle" data-toggle-password="password"
                 aria-label="Tampilkan password" aria-pressed="false">
@@ -69,7 +72,7 @@
           <span data-eye="hide" hidden><i data-feather="eye-off"></i></span>
         </button>
       </div>
-      <p class="auth-hint">Gunakan minimal 8 karakter.</p>
+      <p class="auth-hint">Minimal 8 karakter, tanpa spasi.</p>
     </div>
 
     <div class="auth-field">
@@ -105,6 +108,11 @@
       button.setAttribute('aria-label', show ? 'Sembunyikan password' : 'Tampilkan password');
       input.focus();
     });
+  });
+
+  // Telepon: buang karakter selain angka dan "+" saat mengetik
+  document.getElementById('phone').addEventListener('input', function () {
+    this.value = this.value.replace(/[^0-9+\s().-]/g, '');
   });
 
   // Cek konfirmasi password langsung di browser (server tetap memeriksa lagi)

@@ -17,17 +17,17 @@ body.account-sidebar-open {
   width: auto;
   margin: 0;
   padding: 8px 12px;
-  border: 1px solid #ffffff38;
+  border: 1px solid var(--biru);
   border-radius: 999px;
-  background: #ffffff14;
-  color: #fff;
+  background: #fff;
+  color: var(--biru);
   font-size: 0.9rem;
 }
 
 /* Memberi penanda visual saat tombol akun diarahkan atau sidebar terbuka. */
 .account-trigger:hover,
 .account-trigger[aria-expanded="true"] {
-  background: #ffffff26;
+  background: var(--biru-muda);
 }
 
 /* Menentukan ukuran ikon di tombol akun. */
@@ -263,6 +263,45 @@ body.account-sidebar-open {
   /* HP: keterangan peran "(admin)" disembunyikan; peran tetap tampil di sidebar akun. */
   .account-role-inline {
     display: none;
+  }
+}
+
+/* HP: sidebar akun menjadi laci di sisi kanan layar; sisi kiri tetap memperlihatkan halaman. */
+@media (max-width: 700px) {
+  .account-sidebar {
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(280px, 72vw);
+    max-height: none;
+    border-width: 0 0 0 1px;
+    border-radius: 22px 0 0 22px;
+    transform: translateX(100%);
+  }
+  /* HP: profil dan menu dirapatkan agar muat di laci yang lebih sempit. */
+  .account-profile {
+    padding: 40px 16px 18px;
+  }
+  .account-avatar {
+    width: 64px;
+    height: 64px;
+  }
+  .account-avatar .feather {
+    width: 28px;
+    height: 28px;
+  }
+  .account-profile h2 {
+    margin: 10px 34px 2px;
+    font-size: 1.15rem;
+  }
+  .account-menu {
+    padding: 10px 10px 14px;
+  }
+  .account-menu li {
+    padding: 11px 10px;
+  }
+  .account-sidebar-footer {
+    padding: 12px 16px;
   }
 }
 

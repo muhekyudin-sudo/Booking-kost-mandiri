@@ -286,3 +286,95 @@
     font-size: 0.8rem;
   }
 }
+/* ---------- Cuplikan data saat kursor diarahkan ke kartu statistik ---------- */
+/* Kartu menjadi acuan posisi cuplikan; tabindex=0 membuatnya bisa diketuk/difokus di HP */
+.dash-stats .stat {
+  position: relative;
+}
+.dash-stats .stat:focus-visible {
+  outline: 2px solid var(--biru);
+  outline-offset: 2px;
+}
+/* Kotak cuplikan: tersembunyi, muncul tepat di bawah kartu */
+.stat-preview {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 30;
+  width: 300px;
+  max-width: calc(100vw - 32px);
+  background: #fff;
+  border: 1px solid var(--garis-halus);
+  border-radius: 14px;
+  box-shadow: 0 12px 28px #0000002e;
+  padding: 14px 16px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  pointer-events: none;
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease,
+    visibility 0.15s;
+}
+/* Jembatan transparan supaya kursor bisa pindah dari kartu ke cuplikan tanpa menutupnya */
+.stat-preview::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -10px;
+  height: 10px;
+}
+.dash-stats .stat:hover .stat-preview,
+.dash-stats .stat:focus-within .stat-preview {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  pointer-events: auto;
+}
+/* Kartu paling kanan: cuplikan rata kanan agar tidak keluar layar */
+.dash-stats .stat:nth-child(4) .stat-preview {
+  left: auto;
+  right: 0;
+}
+.stat-preview h4 {
+  margin: 0 0 10px;
+  font-size: 0.85rem;
+}
+.stat-preview ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.stat-preview li {
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.stat-preview li span {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--teks-abu);
+}
+.stat-preview .empty,
+.stat-preview .more {
+  margin: 8px 0 0;
+  font-size: 0.75rem;
+  color: var(--teks-abu);
+}
+.stat-preview a {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 0.8rem;
+}
+/* Layar menengah/HP (2 kolom): kartu kolom kanan rata kanan */
+@media (max-width: 900px) {
+  .dash-stats .stat:nth-child(even) .stat-preview {
+    left: auto;
+    right: 0;
+  }
+}

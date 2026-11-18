@@ -75,10 +75,11 @@ h2 {
 }
 
 /* ---------- 3. Header dan menu ---------- */
-/* Bilah biru di bagian atas semua halaman */
+/* Bilah header mengikuti latar halaman dengan garis biru */
 header {
-  background: var(--biru);
-  color: #fff;
+  background: inherit;
+  border-bottom: 1px solid var(--biru);
+  color: var(--biru);
   padding: 14px 32px;
   display: flex;
   justify-content: space-between;
@@ -86,9 +87,9 @@ header {
   gap: 8px;
   flex-wrap: wrap;
 }
-/* Link di header: putih tanpa garis bawah */
+/* Link di header: biru tanpa garis bawah */
 header a {
-  color: #fff;
+  color: var(--biru);
   text-decoration: none;
 }
 header .header-login {
@@ -96,17 +97,17 @@ header .header-login {
   align-items: center;
   gap: 8px;
   padding: 8px 16px;
-  border: 1px solid #ffffff70;
+  border: 1px solid var(--biru);
   border-radius: 999px;
-  background: #ffffff1a;
-  color: #fff;
+  background: #fff;
+  color: var(--biru);
   transition:
     background-color 0.2s ease,
     transform 0.2s ease;
 }
 header .header-login:hover,
 header .header-login:focus-visible {
-  background: #ffffff30;
+  background: var(--biru-muda);
   transform: translateY(-1px);
 }
 header .header-login .feather {
@@ -123,8 +124,9 @@ header .header-login .feather {
 .brand-icon {
   width: 32px;
   height: 32px;
-  border-radius: 50%;
-  background: #ffffff1f;
+  border-radius: 10px;
+  background: var(--biru);
+  color: #fff;
   display: grid;
   place-items: center;
 }
@@ -133,6 +135,9 @@ header nav {
   display: flex;
   align-items: center;
   gap: 16px;
+}
+header nav a.button.secondary {
+  color: var(--biru);
 }
 /* Form logout di header: nama pengguna dan tombol sejajar */
 header form {
@@ -450,13 +455,5 @@ button:disabled {
     align-items: flex-start;
     gap: 8px;
     padding: 12px;
-  }
-}
-
-/* HP sempit (<=420px): teks "Kost Mandiri" disembunyikan, cukup ikon logo, agar nama akun muat */
-@media (max-width: 420px) {
-  /* HP sempit: sembunyikan teks logo (link logo tetap punya aria-label) */
-  .brand strong {
-    display: none;
   }
 }

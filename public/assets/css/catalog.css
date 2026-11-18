@@ -787,3 +787,472 @@
     text-align: center;
   }
 }
+/* =====================================================================
+   Beranda katalog (tampilan baru): hero, kartu statistik, bilah filter,
+   baris wilayah, dan judul bagian. Dibatasi di bawah .catalog-page.
+   ===================================================================== */
+/* Latar halaman katalog lebih dingin/abu kebiruan, hanya di halaman ini */
+body:has(.catalog-page) {
+  background: #f5f7fa;
+}
+
+/* ---------- Hero ---------- */
+.catalog-hero {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px 32px;
+  flex-wrap: wrap;
+  margin: 28px 0 28px;
+}
+.catalog-eyebrow {
+  margin: 0 0 10px;
+  color: #1a2a44;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.catalog-hero h1 {
+  margin: 0;
+  font-size: clamp(1.9rem, 4.2vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -1.2px;
+  line-height: 1.1;
+  color: #12233f;
+}
+.catalog-sub {
+  margin: 12px 0 0;
+  font-size: 0.85rem;
+  color: var(--teks-abu);
+}
+
+/* Tiga kartu angka di kanan hero */
+.catalog-stats {
+  display: flex;
+  gap: 10px;
+}
+.catalog-stat {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 14px 10px 10px;
+  background: #fff;
+  border: 1px solid #e4e9f1;
+  border-radius: 16px;
+  box-shadow: 0 1px 4px #1b365d0d;
+}
+.catalog-stat-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 10px;
+  background: #eaf0f8;
+  color: var(--biru);
+}
+.catalog-stat small {
+  display: block;
+  font-size: 0.68rem;
+  line-height: 1.2;
+  color: #7d90ab;
+  white-space: nowrap;
+}
+.catalog-stat strong {
+  display: block;
+  font-size: 1.15rem;
+  line-height: 1.25;
+  font-weight: 800;
+  color: #12233f;
+}
+
+/* ---------- Bilah filter ---------- */
+.filter-bar {
+  display: grid;
+  grid-template-columns: 1.25fr 1.1fr 1fr 1fr auto;
+  align-items: end;
+  gap: 14px;
+  padding: 16px 20px 18px;
+  background: #fff;
+  border: 1px solid #e4e9f1;
+  border-radius: 20px;
+  box-shadow: 0 1px 6px #1b365d0f;
+}
+.filter-field label {
+  display: block;
+  margin: 0 0 7px 2px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #6b7e99;
+}
+/* Pembungkus ikon + kotak isian pencarian (sama gaya dengan .select-wrap) */
+.field-wrap {
+  position: relative;
+}
+.field-wrap .feather,
+.filter-bar .select-wrap .feather {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  transform: translateY(-50%);
+  color: #6b7e99;
+  pointer-events: none;
+}
+/* Kotak isian dan dropdown: tinggi sama, sudut 12px */
+.filter-bar input[type="search"],
+.filter-bar select,
+.filter-bar .select-wrap input.combo-input {
+  height: 42px;
+  margin: 0;
+  padding: 0 14px 0 38px;
+  font-size: 0.82rem;
+  color: #1f3050;
+  border: 1px solid #dde4ee;
+  border-radius: 12px;
+  background-color: #fff;
+}
+.filter-bar input[type="search"]::placeholder {
+  color: #8b9bb2;
+}
+/* Dropdown biasa: panah kecil di kanan (menggantikan panah bawaan) */
+.filter-bar select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 34px;
+  background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2352657d' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 13px center;
+  cursor: pointer;
+}
+/* Dropdown kota yang bisa diketik: teks "Semua wilayah" tampil gelap seperti nilai */
+.filter-bar .select-wrap input.combo-input::placeholder {
+  color: #1f3050;
+  opacity: 1;
+}
+.filter-bar input:focus-visible,
+.filter-bar select:focus-visible {
+  outline: 2px solid #1b365d55;
+  outline-offset: 1px;
+}
+
+/* Tombol Terapkan dan Reset */
+.filter-actions {
+  display: flex;
+  gap: 10px;
+}
+.filter-actions .btn-apply,
+.filter-actions .btn-reset {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 42px;
+  margin: 0;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 12px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+}
+.filter-actions .btn-apply {
+  background: var(--biru);
+  color: #fff;
+}
+.filter-actions .btn-reset {
+  background: #eef0f4;
+  color: #3b4a5f;
+}
+.filter-actions .btn-apply:hover {
+  background: var(--biru-tua);
+}
+.filter-actions .btn-reset:hover {
+  background: #e3e7ee;
+}
+.filter-actions .feather {
+  width: 16px;
+  height: 16px;
+}
+
+/* Jumlah hasil di bawah bilah filter */
+.result-count {
+  margin: 12px 0 28px 4px;
+  font-size: 0.72rem;
+  color: #7d90ab;
+}
+
+/* ---------- Judul bagian (wilayah, kost pilihan) ---------- */
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 20px;
+  flex-wrap: wrap;
+  margin: 0 0 16px;
+}
+.section-head h2 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: #1a2a44;
+}
+.section-head p {
+  margin: 4px 0 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #7d90ab;
+}
+.link-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--biru);
+  text-decoration: none;
+}
+.link-more .feather {
+  width: 15px;
+  height: 15px;
+}
+.link-more:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Baris wilayah: kotak foto membulat ---------- */
+.region-section {
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e3e8ef;
+  margin-bottom: 28px;
+}
+.region-section .province-row {
+  gap: 8px;
+  padding: 6px 2px 16px;
+  margin: 0;
+}
+.region-section .province-item {
+  width: 92px;
+}
+.region-section .province-circle {
+  width: 60px;
+  height: 60px;
+  margin-bottom: 9px;
+  border: 2px solid #fff;
+  border-radius: 18px;
+  box-shadow: 0 2px 8px #1b365d33;
+}
+.region-section .province-item.active .province-circle {
+  border-color: var(--biru);
+  box-shadow: 0 0 0 2px var(--biru);
+}
+.region-section .province-name {
+  font-size: 0.7rem;
+  color: #52657d;
+}
+.region-section .province-item.active .province-name {
+  color: var(--biru);
+}
+.region-section .province-filter-info {
+  margin: 0 0 12px 4px;
+  font-size: 0.8rem;
+}
+
+/* ---------- Daftar kost / kota ---------- */
+.catalog-section .section-head h2 {
+  font-size: 1.15rem;
+}
+/* Pilihan urutan di kanan judul */
+.sort-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sort-form label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #6b7e99;
+}
+.sort-form select {
+  width: auto;
+  height: 38px;
+  margin: 0;
+  padding: 0 32px 0 12px;
+  font-size: 0.8rem;
+  color: #1f3050;
+  border: 1px solid #dde4ee;
+  border-radius: 10px;
+  appearance: none;
+  -webkit-appearance: none;
+  background: #fff url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2352657d' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat right 11px center;
+  cursor: pointer;
+}
+
+/* ---------- Layar menengah dan HP ---------- */
+@media (max-width: 960px) {
+  .filter-bar {
+    grid-template-columns: 1fr 1fr;
+  }
+  .filter-field--search,
+  .filter-actions {
+    grid-column: 1 / -1;
+  }
+  .filter-actions .btn-apply,
+  .filter-actions .btn-reset {
+    flex: 1;
+  }
+}
+@media (max-width: 700px) {
+  .catalog-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    column-gap: 8px;
+    row-gap: 2px;
+    margin: 10px 0;
+  }
+  .catalog-stats {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: start;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+    gap: 4px;
+  }
+  .catalog-stat {
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    padding: 4px 2px;
+    gap: 3px;
+    text-align: center;
+  }
+  .catalog-stat-icon {
+    display: none;
+  }
+  .catalog-stat small {
+    white-space: normal;
+    font-size: 0.55rem;
+    line-height: 1;
+  }
+  .catalog-stat strong {
+    max-width: 100%;
+    font-size: 0.72rem;
+    line-height: 1.1;
+  }
+  .catalog-hero-text {
+    display: contents;
+  }
+  .catalog-eyebrow {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: start;
+    margin-bottom: 4px;
+  }
+  .catalog-hero h1 {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+    line-height: 1.15;
+  }
+  .catalog-sub {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    margin-top: 6px;
+    font-size: 0.78rem;
+    line-height: 1.3;
+  }
+  .filter-bar {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 6px 5px;
+    padding: 9px;
+  }
+  .filter-field,
+  .field-wrap,
+  .select-wrap {
+    min-width: 0;
+  }
+  .filter-field--search {
+    grid-column: 1 / 5;
+    grid-row: 1;
+  }
+  .filter-field:nth-of-type(2) {
+    grid-column: 1 / 3;
+    grid-row: 2;
+  }
+  .filter-field:nth-of-type(3) {
+    grid-column: 3 / 5;
+    grid-row: 2;
+  }
+  .filter-field:nth-of-type(4) {
+    grid-column: 5 / 7;
+    grid-row: 2;
+  }
+  .filter-field label {
+    margin: 0 0 3px 1px;
+    font-size: 0.58rem;
+  }
+  .filter-bar input[type="search"],
+  .filter-bar select,
+  .filter-bar .select-wrap input.combo-input {
+    width: 100%;
+    height: 34px;
+    padding: 0 22px 0 27px;
+    font-size: 0.65rem;
+    border-radius: 9px;
+  }
+  .filter-bar .field-wrap .feather,
+  .filter-bar .select-wrap .feather {
+    left: 8px;
+    width: 13px;
+    height: 13px;
+  }
+  .filter-bar .select-wrap .feather {
+    display: none;
+  }
+  .filter-bar .select-wrap select,
+  .filter-bar .select-wrap input.combo-input {
+    padding-left: 8px;
+    padding-right: 18px;
+    font-size: 0.58rem;
+    text-overflow: ellipsis;
+  }
+  .filter-bar select {
+    padding-right: 20px;
+    background-position: right 5px center;
+  }
+  .filter-bar .select-wrap input.combo-input {
+    background-position: right 5px center;
+  }
+  .filter-actions {
+    grid-column: 5 / 7;
+    grid-row: 1;
+    gap: 4px;
+    min-width: 0;
+    align-self: end;
+  }
+  .filter-actions .btn-apply,
+  .filter-actions .btn-reset {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 34px;
+    padding: 0 4px;
+    gap: 3px;
+    font-size: 0.6rem;
+    border-radius: 9px;
+  }
+  .filter-actions .feather {
+    display: none;
+  }
+  .result-count {
+    margin: 8px 0 18px 4px;
+  }
+}

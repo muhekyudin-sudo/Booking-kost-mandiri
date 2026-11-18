@@ -11,11 +11,20 @@ final class CatalogController
         $provinceId = $this->queryId('province_id');
         $className = $this->queryClassName();
         $kostType = $this->queryKostType();
+        $q = $this->queryText('q');
+        $sort = $this->querySort();
+        $viewAll = ($_GET['view'] ?? '') === 'cities';
         $where = [];
         $bindings = [];
         if ($cityId !== null) {
             $where[] = 'p.city_id = ?';
             $bindings[] = $cityId;
+        }
+        if ($q !== null) {
+            // Cari di nama gedung, nama kota, dan alamat (karakter % dan _ dari pengguna di-escape).
+            $like = '%' . addcslashes($q, '%_\\') . '%';
+            $where[] = '(p.name LIKE ? OR c.name LIKE ? OR p.address LIKE ?)';
+            array_push($bindings, $like, $like, $like);
         }
         if ($className !== null) {
             $where[] = 'EXISTS (SELECT 1 FROM room_classes selected_class WHERE selected_class.property_id = p.id AND selected_class.name = ?)';
@@ -25,9 +34,17 @@ final class CatalogController
             $where[] = 'p.kost_type = ?';
             $bindings[] = $kostType;
         }
+        $hasFilter = $cityId !== null || $className !== null || $kostType !== null || $q !== null;
+        if ($hasFilter && $provinceId !== null) {
+            $where[] = 'c.province_id = ?';
+            $bindings[] = $provinceId;
+        }
         $whereSql = $where ? ' WHERE ' . implode(' AND ', $where) : '';
 
-        $showCities = $cityId === null && $className === null && $kostType === null;
+        // Kartu kota hanya tampil saat memilih provinsi atau menekan "Lihat semua".
+        // Tanpa filter apa pun, halaman menampilkan 6 "Kost pilihan untukmu".
+        $showCities = !$hasFilter && ($provinceId !== null || $viewAll);
+        $isFeatured = !$hasFilter && !$showCities;
         $properties = [];
         $cities = [];
         if ($showCities) {
@@ -83,10 +100,14 @@ final class CatalogController
                         ) AS accepts_online,
                         (SELECT COUNT(*) FROM room_units ru
                          JOIN room_classes rc ON rc.id = ru.room_class_id
-                         WHERE rc.property_id = p.id AND ru.status = 'available') AS available_units
+                         WHERE rc.property_id = p.id AND ru.status = 'available') AS available_units,
+                        (SELECT MIN(pm.monthly_price)
+                         FROM room_classes rc
+                         JOIN price_matrices pm ON pm.room_class_id = rc.id
+                         WHERE rc.property_id = p.id AND pm.monthly_price IS NOT NULL) AS min_price
                  FROM properties p
                  JOIN cities c ON c.id = p.city_id" . $whereSql . '
-                 ORDER BY c.name, p.name'
+                 ORDER BY ' . $this->propertyOrderSql($sort) . ($isFeatured ? ' LIMIT 6' : '')
             );
             $stmt->execute($bindings);
             $properties = $stmt->fetchAll();
@@ -178,6 +199,11 @@ final class CatalogController
             'selectedProvince' => $provinceId,
             'selectedProvinceName' => $selectedProvinceName,
             'selectedKostType' => $kostType,
+            'q' => $q,
+            'sort' => $sort,
+            'hasFilter' => $hasFilter,
+            'isFeatured' => $isFeatured,
+            'resultCount' => $showCities ? count($cities) : count($properties),
         ]);
     }
 
@@ -331,6 +357,34 @@ final class CatalogController
         }
         return null;
     }
+    /** Teks pencarian bebas (maks. 100 karakter); kosong dianggap tidak ada. */
+    private function queryText(string $name): ?string
+    {
+        $raw = $_GET[$name] ?? '';
+        if (!is_string($raw)) abort(422, 'Filter katalog tidak valid.');
+        $value = trim($raw);
+        if ($value === '') return null;
+        if (mb_strlen($value) > 100) abort(422, 'Filter katalog tidak valid.');
+        return $value;
+    }
+
+    /** Urutan daftar gedung: relevansi (unit tersedia terbanyak), termurah, atau nama. */
+    private function querySort(): string
+    {
+        $raw = $_GET['sort'] ?? '';
+        return is_string($raw) && in_array($raw, ['termurah', 'nama'], true) ? $raw : 'relevansi';
+    }
+
+    /** Klausa ORDER BY dari daftar tetap (bukan dari input pengguna langsung). */
+    private function propertyOrderSql(string $sort): string
+    {
+        return match ($sort) {
+            'termurah' => 'min_price IS NULL, min_price ASC, p.name',
+            'nama' => 'p.name',
+            default => 'available_units DESC, c.name, p.name',
+        };
+    }
+
     private function queryKostType(): ?string
     {
         $raw = $_GET['kost_type'] ?? '';

@@ -16,10 +16,10 @@ if ($u && $u['role'] === 'receptionist') $logoUrl = '/resepsionis';
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="<?= e(url('/assets/css/base.css')) ?>?v=5">
-  <link rel="stylesheet" href="<?= e(url('/assets/css/profile-sidebar.css')) ?>?v=3">
+  <link rel="stylesheet" href="<?= e(url('/assets/css/base.css')) ?>?v=8">
+  <link rel="stylesheet" href="<?= e(url('/assets/css/profile-sidebar.css')) ?>?v=8">
   <?php foreach ((array) ($extraCss ?? []) as $css): ?>
-    <link rel="stylesheet" href="<?= e(url($css)) ?>?v=5">
+    <link rel="stylesheet" href="<?= e(url($css)) ?>?v=8">
   <?php endforeach; ?>
 </head>
 
@@ -32,7 +32,7 @@ if ($u && $u['role'] === 'receptionist') $logoUrl = '/resepsionis';
           <a class="button secondary nav-dashboard" href="<?= e(url('/admin')) ?>">Dashboard<span class="nav-dashboard-extra"> Admin</span></a>
         <?php endif; ?>
         <button type="button" class="account-trigger" id="account-trigger" aria-haspopup="dialog" aria-controls="account-sidebar" aria-expanded="false">
-          <i data-feather="user"></i>
+          <i data-feather="users"></i>
           <span class="account-name"><?= e($u['name']) ?><span class="account-role-inline"> (<?= e($u['role']) ?>)</span></span>
           <i data-feather="chevron-down"></i>
         </button>

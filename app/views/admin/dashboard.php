@@ -5,24 +5,41 @@
   </div>
 </section>
 
-<!-- 4 kartu angka -->
+<!-- 4 kartu angka: arahkan kursor (atau ketuk di HP) untuk melihat cuplikan datanya -->
+<?php
+$statCards = [
+  ['key' => 'gedung',   'label' => 'Gedung',              'icon' => 'grid'],
+  ['key' => 'tersedia', 'label' => 'Unit tersedia',       'icon' => 'key'],
+  ['key' => 'terisi',   'label' => 'Unit terisi',         'icon' => 'user-check'],
+  ['key' => 'menunggu', 'label' => 'Menunggu verifikasi', 'icon' => 'clock'],
+];
+?>
 <div class="dash-stats">
-  <div class="stat">
-    <span class="stat-icon"><i data-feather="grid"></i></span>
-    <div><small>Gedung</small><strong><?= e($stats['gedung']) ?></strong></div>
-  </div>
-  <div class="stat">
-    <span class="stat-icon"><i data-feather="key"></i></span>
-    <div><small>Unit tersedia</small><strong><?= e($stats['tersedia']) ?></strong></div>
-  </div>
-  <div class="stat">
-    <span class="stat-icon"><i data-feather="user-check"></i></span>
-    <div><small>Unit terisi</small><strong><?= e($stats['terisi']) ?></strong></div>
-  </div>
-  <div class="stat">
-    <span class="stat-icon"><i data-feather="clock"></i></span>
-    <div><small>Menunggu verifikasi</small><strong><?= e($stats['menunggu']) ?></strong></div>
-  </div>
+  <?php foreach ($statCards as $card): ?>
+    <?php $preview = $previews[$card['key']] ?? ['heading' => $card['label'], 'items' => [], 'more' => 0, 'link' => null]; ?>
+    <div class="stat" tabindex="0">
+      <span class="stat-icon"><i data-feather="<?= e($card['icon']) ?>"></i></span>
+      <div><small><?= e($card['label']) ?></small><strong><?= e($stats[$card['key']]) ?></strong></div>
+      <div class="stat-preview" role="group" aria-label="<?= e($preview['heading']) ?>">
+        <h4><?= e($preview['heading']) ?></h4>
+        <?php if ($preview['items']): ?>
+          <ul>
+            <?php foreach ($preview['items'] as $item): ?>
+              <li><?= e($item['title']) ?><span><?= e($item['sub']) ?></span></li>
+            <?php endforeach; ?>
+          </ul>
+        <?php else: ?>
+          <p class="empty">Belum ada data.</p>
+        <?php endif; ?>
+        <?php if ($preview['more'] > 0): ?>
+          <p class="more">dan <?= e($preview['more']) ?> lainnya</p>
+        <?php endif; ?>
+        <?php if ($preview['link']): ?>
+          <a href="<?= e($preview['link']['url']) ?>"><?= e($preview['link']['label']) ?> &rarr;</a>
+        <?php endif; ?>
+      </div>
+    </div>
+  <?php endforeach; ?>
 </div>
 
 <h2 class="dash-title">Menu cepat</h2>

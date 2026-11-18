@@ -29,35 +29,14 @@ final class AccountMenuController
         $user = current_user();
         $userId = (int) $user['id'];
 
-        $name = $this->postText('name');
-        $name = trim((string) preg_replace('/\s+/u', ' ', $name));
-
-        // Spasi, tanda hubung, titik, dan kurung dibuang agar "0812-3456-7890" ikut valid.
-        $phone = (string) preg_replace('/[\s().-]/', '', $this->postText('phone'));
-
-        flash('old_name', $name);
+        flash('old_name', $this->postText('name'));
         flash('old_phone', $this->postText('phone'));
 
-        if ($name === '') {
-            $this->failSettings('Nama wajib diisi.');
-        }
-        if (mb_strlen($name) < 2) {
-            $this->failSettings('Nama minimal 2 karakter.');
-        }
-        if (mb_strlen($name) > 100) {
-            $this->failSettings('Nama maksimal 100 karakter.');
-        }
-        if (preg_match('/\p{C}/u', $name)) {
-            $this->failSettings('Nama mengandung karakter yang tidak diizinkan.');
-        }
+        [$name, $nameError] = check_person_name($_POST['name'] ?? null);
+        if ($nameError) $this->failSettings($nameError);
 
-        if ($phone === '' && $user['role'] === 'tenant') {
-            $this->failSettings('Nomor telepon wajib diisi.');
-        }
-        // Format nomor HP Indonesia: 08xx..., 628xx..., atau +628xx... (10-14 digit setelah 8).
-        if ($phone !== '' && !preg_match('/^(?:\+62|62|0)8\d{8,12}$/', $phone)) {
-            $this->failSettings('Nomor telepon tidak valid. Contoh: 081234567890 atau +6281234567890.');
-        }
+        [$phone, $phoneError] = check_phone($_POST['phone'] ?? null, $user['role'] === 'tenant');
+        if ($phoneError) $this->failSettings($phoneError);
 
         $stmt = db()->prepare('UPDATE users SET name = ?, phone = ? WHERE id = ?');
         $stmt->execute([$name, $phone === '' ? null : $phone, $userId]);
