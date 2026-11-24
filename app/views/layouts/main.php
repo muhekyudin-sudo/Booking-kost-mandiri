@@ -16,10 +16,10 @@ if ($u && $u['role'] === 'receptionist') $logoUrl = '/resepsionis';
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="<?= e(url('/assets/css/base.css')) ?>?v=8">
-  <link rel="stylesheet" href="<?= e(url('/assets/css/profile-sidebar.css')) ?>?v=8">
+  <link rel="stylesheet" href="<?= e(url('/assets/css/base.css')) ?>?v=9">
+  <link rel="stylesheet" href="<?= e(url('/assets/css/profile-sidebar.css')) ?>?v=9">
   <?php foreach ((array) ($extraCss ?? []) as $css): ?>
-    <link rel="stylesheet" href="<?= e(url($css)) ?>?v=8">
+    <link rel="stylesheet" href="<?= e(url($css)) ?>?v=9">
   <?php endforeach; ?>
 </head>
 

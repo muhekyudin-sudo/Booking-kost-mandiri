@@ -62,7 +62,7 @@
       <?php $value = $field['type'] === 'active' ? '1' : ''; ?>
       <label for="new_<?= e($name) ?>"><?= e($field['label']) ?></label>
       <?php if ($field['type'] === 'textarea' || $field['type'] === 'json'): ?>
-        <textarea id="new_<?= e($name) ?>" name="<?= e($name) ?>" rows="3" <?= !empty($field['required']) ? ' required' : '' ?>><?= e($field['type'] === 'json' ? '[]' : $value) ?></textarea>
+        <textarea id="new_<?= e($name) ?>" name="<?= e($name) ?>" rows="3"<?= $field['type'] === 'json' ? ' placeholder="' . e($field['placeholder']) . '"' : '' ?> <?= !empty($field['required']) ? ' required' : '' ?>><?= e($value) ?></textarea>
       <?php elseif ($field['type'] === 'select' || $field['type'] === 'active'): ?>
         <select id="new_<?= e($name) ?>" name="<?= e($name) ?>" <?= !empty($field['required']) ? ' required' : '' ?>>
           <option value="">Pilih</option>
@@ -101,14 +101,16 @@
           $value = $row[$name] ?? '';
           if ($field['type'] === 'json' && is_string($value)) {
             $decoded = json_decode($value, true);
-            $value = is_array($decoded) ? json_encode($decoded, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) : '[]';
+            $value = is_array($decoded)
+              ? ($decoded === [] ? '' : json_encode($decoded, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT))
+              : '[]';
           }
           ?>
           <label for="row_<?= e($row['id'] . '_' . $name) ?>"><?= e($field['label']) ?></label>
           <?php if ($field['type'] === 'password'): ?>
             <input id="row_<?= e($row['id'] . '_' . $name) ?>" type="password" name="<?= e($name) ?>" autocomplete="new-password">
           <?php elseif ($field['type'] === 'textarea' || $field['type'] === 'json'): ?>
-            <textarea id="row_<?= e($row['id'] . '_' . $name) ?>" name="<?= e($name) ?>" rows="3" <?= !empty($field['required']) ? ' required' : '' ?>><?= e($value) ?></textarea>
+            <textarea id="row_<?= e($row['id'] . '_' . $name) ?>" name="<?= e($name) ?>" rows="3"<?= $field['type'] === 'json' ? ' placeholder="' . e($field['placeholder']) . '"' : '' ?> <?= !empty($field['required']) ? ' required' : '' ?>><?= e($value) ?></textarea>
           <?php elseif ($field['type'] === 'select' || $field['type'] === 'active'): ?>
             <select id="row_<?= e($row['id'] . '_' . $name) ?>" name="<?= e($name) ?>" required>
               <?php foreach (($options[$name] ?? ['0' => 'Nonaktif', '1' => 'Aktif']) as $optionValue => $label): ?>

@@ -95,7 +95,9 @@ $svgIcon = static function (string $name): string {
     </div>
   </form>
 
-  <p class="result-count"><?= e($resultCount) ?> <?= $showCities ? 'kota' : 'hunian' ?> ditemukan</p>
+  <?php if ($hasFilter): ?>
+    <p class="result-count"><?= e($resultCount) ?> <?= $showCities ? 'kota' : 'hunian' ?> ditemukan</p>
+  <?php endif; ?>
 
   <?php if (!empty($provinces)): ?>
     <section class="region-section" aria-labelledby="region-title">

@@ -87,7 +87,11 @@ final class AdminController
                 'property_id' => ['label' => 'Gedung', 'type' => 'select', 'options' => 'properties', 'required' => true],
                 'name' => ['label' => 'Nama kelas', 'type' => 'text', 'required' => true],
                 'description' => ['label' => 'Deskripsi', 'type' => 'textarea'],
-                'facilities' => ['label' => 'Fasilitas (JSON array)', 'type' => 'json'],
+                'facilities' => [
+                    'label' => 'Fasilitas',
+                    'type' => 'json',
+                    'placeholder' => 'Harap isi, contoh: ["AC", "WiFi", "Kamar mandi dalam", "Kasur queen"]',
+                ],
             ],
         ],
         'room-units' => [
@@ -438,9 +442,13 @@ final class AdminController
             }
 
             if ($field['type'] === 'json') {
-                $decoded = json_decode($value, true);
+                if (trim($value) === '') {
+                    $values[$column] = '[]';
+                    continue;
+                }
+                $decoded = json_decode($value);
                 if (!is_array($decoded) || !array_is_list($decoded)) {
-                    flash('error', 'Fasilitas harus berupa JSON array, contoh: ["Kasur", "WiFi"].');
+                    flash('error', 'Fasilitas harus berupa daftar dalam kurung siku, contoh: ["Kasur", "WiFi"].');
                     redirect('/admin/master/' . $resource);
                 }
                 foreach ($decoded as $item) {
