@@ -193,86 +193,93 @@
   color: var(--teks-abu);
 }
 
-/* HP: kartu dipadatkan */
-@media (max-width: 480px) {
+/* HP: kartu dipadatkan (batas dinaikkan ke 700px supaya HP berlayar lebar ikut terkena) */
+@media (max-width: 700px) {
   /* HP: kartu lebih kecil */
   .auth-card {
-    margin: 8px auto;
-    padding: 20px 16px 18px;
-    border-radius: 18px;
+    margin: 4px auto;
+    padding: 14px 14px 14px;
+    border-radius: 16px;
   }
   /* HP: jarak ikon dan nama lebih rapat */
   .auth-head {
-    gap: 10px;
+    gap: 8px;
   }
   /* HP: kotak ikon lebih kecil */
   .auth-badge {
-    width: 40px;
-    height: 40px;
-    border-radius: 12px;
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
   }
   /* HP: ukuran ikon di dalam kotak */
   .auth-badge svg {
-    width: 20px;
-    height: 20px;
+    width: 16px;
+    height: 16px;
   }
   /* HP: teks kapital lebih kecil */
   .auth-eyebrow {
-    font-size: 0.65rem;
+    font-size: 0.6rem;
   }
   /* HP: judul kecil lebih kecil */
   .auth-eyebrow-title {
-    font-size: 0.85rem;
+    font-size: 0.78rem;
   }
   /* HP: judul besar lebih kecil */
   .auth-title {
-    margin: 16px 0 4px;
-    font-size: 1.3rem;
+    margin: 12px 0 2px;
+    font-size: 1.1rem;
   }
   /* HP: kalimat pengantar lebih kecil */
   .auth-sub {
-    margin: 0 0 16px;
-    font-size: 0.85rem;
+    margin: 0 0 12px;
+    font-size: 0.78rem;
   }
   /* HP: jarak antar isian lebih rapat */
   .auth-field {
-    margin-bottom: 10px;
+    margin-bottom: 8px;
   }
   /* HP: label isian lebih kecil */
   .auth-field label {
-    margin-bottom: 4px;
-    font-size: 0.8rem;
+    margin-bottom: 3px;
+    font-size: 0.74rem;
+  }
+  /* HP: link "Lupa password?" lebih kecil */
+  .auth-label-row a {
+    font-size: 0.72rem;
   }
   /* HP: ikon input lebih kecil */
   .auth-input .feather {
-    left: 14px;
-    width: 18px;
-    height: 18px;
-    margin-top: -9px;
+    left: 12px;
+    width: 16px;
+    height: 16px;
+    margin-top: -8px;
   }
   /* HP: kotak isian lebih pendek */
   .auth-input input {
-    height: 44px;
-    padding: 0 44px;
-    border-radius: 12px;
-    font-size: 0.9rem;
+    height: 40px;
+    padding: 0 38px;
+    border-radius: 10px;
+    font-size: 0.82rem;
   }
   /* HP: tombol mata lebih kecil */
   .auth-input .auth-toggle {
-    width: 34px;
-    height: 34px;
-    margin-top: -17px;
+    width: 30px;
+    height: 30px;
+    margin-top: -15px;
   }
   .auth-hint {
     display: none; /* sudah ada di placeholder "Minimal 8 karakter" */
   }
   /* HP: tombol Masuk atau Daftar lebih pendek */
   .auth-submit {
-    height: 46px;
+    height: 40px;
     margin-top: 4px;
+    font-size: 0.85rem;
+    border-radius: 10px;
   }
   /* HP: jarak teks bawah kartu */
   .auth-foot {
-    margin: 16px 0 0;
+    margin: 12px 0 0;
+    font-size: 0.8rem;
   }
 }

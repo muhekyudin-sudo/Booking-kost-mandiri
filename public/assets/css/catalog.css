@@ -1231,4 +1231,48 @@ body:has(.catalog-page) {
     height: auto;
     aspect-ratio: 1 / 1;
   }
+
+  /* HP: kartu kota 1 kolom dan besar, mirip kartu "Kost pilihan untukmu" */
+  .city-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .city-card {
+    min-height: 0;
+    border-radius: 14px;
+  }
+  /* Foto kartu kota persegi 1:1 (sama seperti foto kartu kost) */
+  .city-card-media {
+    flex: none;
+    height: auto;
+    aspect-ratio: 1 / 1;
+  }
+  .city-card-content {
+    padding: 12px;
+  }
+  .city-card-content h2 {
+    margin: 0 0 6px;
+    font-size: 1.05rem;
+  }
+  .city-price {
+    margin: 0 0 10px;
+    font-size: 0.78rem;
+  }
+  .city-price strong {
+    font-size: 0.95rem;
+    white-space: normal;
+  }
+  /* Harga minimum dan maksimum dalam satu baris */
+  .city-price .price-min,
+  .city-price .price-max {
+    display: inline;
+  }
+  .city-stats {
+    padding-top: 8px;
+    font-size: 0.78rem;
+  }
+  /* Titik pemisah dan panah ditampilkan lagi karena kartu sudah lebar */
+  .city-stats [aria-hidden="true"] {
+    display: inline;
+  }
 }

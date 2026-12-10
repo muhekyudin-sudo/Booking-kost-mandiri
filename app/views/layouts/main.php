@@ -1,4 +1,6 @@
 <?php
+// Nomor versi CSS otomatis dari waktu file terakhir diubah, jadi browser selalu memuat CSS terbaru.
+$v = static fn(string $path): int => (int) @filemtime(BASE_PATH . '/public' . $path);
 $u = current_user();
 
 // Tujuan klik logo: admin dan resepsionis ke dashboard-nya, lainnya ke katalog
@@ -16,10 +18,10 @@ if ($u && $u['role'] === 'receptionist') $logoUrl = '/resepsionis';
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="<?= e(url('/assets/css/base.css')) ?>?v=9">
-  <link rel="stylesheet" href="<?= e(url('/assets/css/profile-sidebar.css')) ?>?v=9">
+  <link rel="stylesheet" href="<?= e(url('/assets/css/base.css')) ?>?v=<?= $v('/assets/css/base.css') ?>">
+  <link rel="stylesheet" href="<?= e(url('/assets/css/profile-sidebar.css')) ?>?v=<?= $v('/assets/css/profile-sidebar.css') ?>">
   <?php foreach ((array) ($extraCss ?? []) as $css): ?>
-    <link rel="stylesheet" href="<?= e(url($css)) ?>?v=9">
+    <link rel="stylesheet" href="<?= e(url($css)) ?>?v=<?= $v($css) ?>">
   <?php endforeach; ?>
 </head>
 

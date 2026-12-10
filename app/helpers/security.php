@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-/** Escape output (anti XSS). Pakai di SEMUA output dinamis di template. */
+/** Escape output (anti XSS). Pakai di SEMUA output. */
 function e(mixed $value): string
 {
     return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
